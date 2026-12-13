@@ -34,7 +34,7 @@ footer{border-top:1px solid #ffffff12;color:#818a9c;padding:28px 5%;text-align:c
       <div class="eyebrow">Pilihan editor minggu ini</div>
       <h1>THE EMINENCE IN <br>SHADOW</h1>
       <p>Di dunia baru ini, Cid tetap menjalankan delusinya (chuunibyou) dengan berpura-pura menjadi karakter figuran yang lemah. Secara rahasia, ia mendirikan organisasi bawah tanah bernama Shadow Garden.</p>
-      <button class="btn" onclick="openDrama('moonlight')">▶ Tonton sekarang</button>
+      <button class="btn" onclick="openDrama('eminence')">▶ Tonton sekarang</button>
       <button class="btn secondary" onclick="document.getElementById('popular').scrollIntoView()">Jelajahi</button>
     </div>
   </section>
@@ -65,7 +65,8 @@ footer{border-top:1px solid #ffffff12;color:#818a9c;padding:28px 5%;text-align:c
 <script>
 const demoVideo = "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
 const dramas = [
- {id:"S1.JPG.jpg",title:"The Eminence in Shadow",country:"Jepang",genre:"Action, Comedy, Fantasy, Isekai, Reincarnation",year:2022,rating:"8.38",episodes:20,badge:"TRENDING",desc:"Bagi Cid Kagenou, menjadi seorang pahlawan dan penjahat merupakan keinginan banyak orang. Namun, Cid menilai bahwa orang yang berada di balik bayangan adalah suatu hal keren dan ia memimpikan hal tersebut.",color:"#542f66",video:demoVideo},
+ /* Poster The Eminence in Shadow: file S1_JPG.jpg harus diupload di folder yang sama dengan index.html */
+ {id:"eminence",poster:"S1_JPG.jpg",title:"The Eminence in Shadow",country:"Jepang",genre:"Action, Comedy, Fantasy, Isekai, Reincarnation",year:2022,rating:"8.38",episodes:20,badge:"TRENDING",desc:"Bagi Cid Kagenou, menjadi seorang pahlawan dan penjahat merupakan keinginan banyak orang. Namun, Cid menilai bahwa orang yang berada di balik bayangan adalah suatu hal keren dan ia memimpikan hal tersebut.",color:"#542f66",video:demoVideo},
  {id:"lovecontract",title:"Love Contract",country:"Korea",genre:"Romantis",year:2026,rating:"9.1",episodes:16,badge:"HOT",desc:"Sebuah perjanjian sederhana berubah menjadi kisah cinta yang tidak pernah mereka rencanakan.",color:"#9b465e",video:demoVideo},
  {id:"shadow",title:"Shadow of the Blade",country:"China",genre:"Aksi",year:2025,rating:"9.2",episodes:30,badge:"POPULER",desc:"Seorang pendekar muda mencari kebenaran di tengah konflik antarperguruan.",color:"#344e65",video:demoVideo},
  {id:"spring",title:"Our Spring Days",country:"Korea",genre:"Romantis",year:2025,rating:"8.9",episodes:12,badge:"BARU",desc:"Pertemuan tak terduga di sebuah kota kecil membawa kembali harapan lama.",color:"#a66c75",video:demoVideo},
@@ -78,18 +79,17 @@ const dramas = [
  {id:"sakura",title:"Sakura Memories",country:"Jepang",genre:"Romantis",year:2025,rating:"8.6",episodes:11,badge:"",desc:"Surat-surat lama membuka kembali cerita cinta yang belum selesai.",color:"#986879",video:demoVideo},
  {id:"galaxy",title:"Galaxy Rangers",country:"Anime",genre:"Aksi",year:2026,rating:"9.2",episodes:20,badge:"BARU",desc:"Sekelompok penjelajah muda melindungi galaksi dari ancaman misterius.",color:"#394c83",video:demoVideo}
 ];
-const posterImages=[
- "photo-1518709268805-4e9042af9f23","photo-1519608487953-e999c86e7455","photo-1518837695005-2083093ee35b","photo-1500530855697-b586d89ba3ee",
- "photo-1470770841072-f978cf4d019e","photo-1534447677768-be436bb09401","photo-1500534623283-312aade485b7","photo-1470252649378-9c29740c9fa8",
- "photo-1497250681960-ef046c08a56e","photo-1500534314209-a25fd8ef4b1d"
-];
 function posterUrl(i){const ids=["photo-1518709268805-4e9042af9f23","photo-1519608487953-e999c86e7455","photo-1518837695005-2083093ee35b","photo-1500530855697-b586d89ba3ee","photo-1470770841072-f978cf4d019e","photo-1534447677768-be436bb09401","photo-1500534623283-312aade485b7","photo-1470252649378-9c29740c9fa8","photo-1497250681960-ef046c08a56e","photo-1500534314209-a25fd8ef4b1d","photo-1501785888041-af3ef285b470","photo-1472214103451-9374bd1c798e"];return `https://images.unsplash.com/${ids[i%ids.length]}?auto=format&fit=crop&w=500&q=80`}
+/* Pakai poster sendiri kalau ada, kalau tidak pakai gambar Unsplash */
+function posterFor(d,i){return d.poster||posterUrl(i)}
+/* Poster sendiri dibuat tanpa tint warna supaya gambar tetap jelas */
+function posterBg(d,i){return d.poster?`url('${d.poster}')`:`linear-gradient(145deg,${d.color}66,#080b16aa),url('${posterUrl(i)}')`}
 let activeCategory="Semua", searchTerm="";
-function makeCard(d,i){return `<article class="card" onclick="openDrama('${d.id}')"><div class="poster" style="background-image:linear-gradient(145deg,${d.color}66,#080b16aa),url('${posterUrl(i)}')">${d.badge?`<span class="tag">${d.badge}</span>`:""}<span class="rating">★ ${d.rating}</span><div class="poster-title">${d.title}</div></div><h3>${d.title}</h3><p>${d.country} · ${d.year} · ${d.episodes} eps</p></article>`}
+function makeCard(d,i){return `<article class="card" onclick="openDrama('${d.id}')"><div class="poster" style="background-image:${posterBg(d,i)}">${d.badge?`<span class="tag">${d.badge}</span>`:""}<span class="rating">★ ${d.rating}</span><div class="poster-title">${d.title}</div></div><h3>${d.title}</h3><p>${d.country} · ${d.year} · ${d.episodes} eps</p></article>`}
 function render(){const filtered=dramas.filter(d=>(activeCategory==="Semua"||d.country===activeCategory||d.genre===activeCategory)&&(`${d.title} ${d.country} ${d.genre}`).toLowerCase().includes(searchTerm));const popular=filtered.slice(0,6),latest=filtered.slice(6).reverse();document.getElementById("popularGrid").innerHTML=popular.map(d=>makeCard(d,dramas.indexOf(d))).join("");document.getElementById("latestGrid").innerHTML=latest.map(d=>makeCard(d,dramas.indexOf(d))).join("");document.getElementById("emptyState").style.display=filtered.length?"none":"block";}
 document.getElementById("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render()});
 document.getElementById("searchInput").addEventListener("input",e=>{searchTerm=e.target.value.trim().toLowerCase();render()});
-function openDrama(id){const d=dramas.find(x=>x.id===id);if(!d)return;document.getElementById("detailContent").innerHTML=`<div class="detail"><div class="poster" style="background-image:linear-gradient(145deg,${d.color}66,#080b16aa),url('${posterUrl(dramas.indexOf(d))}')"><span class="rating">★ ${d.rating}</span><div class="poster-title">${d.title}</div></div><div><div class="eyebrow">${d.country} · ${d.year}</div><h2>${d.title}</h2><div class="meta">★ ${d.rating} &nbsp;·&nbsp; ${d.episodes} Episode &nbsp;·&nbsp; ${d.genre}</div><p>${d.desc}</p><button class="btn" onclick="playDrama('${d.id}',1)">▶ Mulai menonton</button><h3>Daftar episode</h3><div class="episodes">${Array.from({length:d.episodes},(_,i)=>`<button onclick="playDrama('${d.id}',${i+1})">Episode ${i+1}</button>`).join("")}</div></div></div>`;document.getElementById("detailOverlay").classList.add("show")}
+function openDrama(id){const d=dramas.find(x=>x.id===id);if(!d)return;document.getElementById("detailContent").innerHTML=`<div class="detail"><div class="poster" style="background-image:${posterBg(d,dramas.indexOf(d))}"><span class="rating">★ ${d.rating}</span><div class="poster-title">${d.title}</div></div><div><div class="eyebrow">${d.country} · ${d.year}</div><h2>${d.title}</h2><div class="meta">★ ${d.rating} &nbsp;·&nbsp; ${d.episodes} Episode &nbsp;·&nbsp; ${d.genre}</div><p>${d.desc}</p><button class="btn" onclick="playDrama('${d.id}',1)">▶ Mulai menonton</button><h3>Daftar episode</h3><div class="episodes">${Array.from({length:d.episodes},(_,i)=>`<button onclick="playDrama('${d.id}',${i+1})">Episode ${i+1}</button>`).join("")}</div></div></div>`;document.getElementById("detailOverlay").classList.add("show")}
 function closeModal(id){document.getElementById(id).classList.remove("show")}
 function playDrama(id,ep){const d=dramas.find(x=>x.id===id);document.getElementById("playerTitle").textContent=`${d.title} — Episode ${ep}`;const v=document.getElementById("videoPlayer");v.src=d.video||"";document.getElementById("playerOverlay").classList.add("show");v.load();v.play().catch(()=>{})}
 function closePlayer(){const v=document.getElementById("videoPlayer");v.pause();v.removeAttribute("src");v.load();closeModal("playerOverlay")}

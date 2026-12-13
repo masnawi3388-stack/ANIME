@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>DRAMAFLIX — Streaming Drama</title>
+<style>
+:root{--bg:#090b12;--panel:#121622;--panel2:#191f2d;--text:#f5f6fb;--muted:#9aa3b5;--accent:#ff3158;--accent2:#ff6b78}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.topbar{height:70px;display:flex;align-items:center;gap:28px;padding:0 5%;background:rgba(9,11,18,.94);position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff0d;backdrop-filter:blur(14px)}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.logo span{color:var(--accent)}nav{display:flex;gap:22px}nav a{color:#c6cad4;text-decoration:none;font-size:14px}nav a:hover{color:white}.search{margin-left:auto;position:relative;width:min(290px,30vw)}.search input{width:100%;background:#171c29;border:1px solid #2b3242;color:white;border-radius:30px;padding:11px 16px 11px 40px;outline:none}.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:24px;color:#9da6b7}
+main{max-width:1440px;margin:auto;padding:0 5% 60px}.hero{min-height:440px;margin:25px 0 38px;border-radius:22px;overflow:hidden;position:relative;display:flex;align-items:end;background:linear-gradient(90deg,#090b12 0%,#090b12e8 35%,#090b1240 72%,#090b1240),linear-gradient(0deg,#090b12 0%,transparent 65%),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{padding:45px;max-width:620px;position:relative}.eyebrow{color:#ff8296;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:12px 0}.hero p{color:#c5cad5;line-height:1.7;max-width:510px}.meta{color:#aeb6c6;font-size:13px;margin:14px 0 22px}.pill{display:inline-block;border:1px solid #ffffff36;border-radius:20px;padding:5px 10px;margin-right:6px;font-size:11px;color:#e4e7ee}
+.btn{border:0;border-radius:9px;padding:12px 19px;font-weight:800;background:var(--accent);color:white;box-shadow:0 8px 24px #ff315833}.btn.secondary{background:#ffffff18;box-shadow:none;border:1px solid #ffffff2a;margin-left:8px}.section{margin:34px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.section h2{font-size:21px;margin:0}.section-head small{color:var(--muted)}.categories{display:flex;gap:10px;overflow:auto;padding-bottom:6px}.cat{white-space:nowrap;border:1px solid #2b3242;background:#141a27;color:#c8ceda;padding:9px 17px;border-radius:22px}.cat.active,.cat:hover{background:var(--accent);border-color:var(--accent);color:white}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 15px}.card{min-width:0;cursor:pointer;transition:transform .2s}.card:hover{transform:translateY(-5px)}.poster{aspect-ratio:2/3;border-radius:12px;overflow:hidden;position:relative;background:#252b3b;background-size:cover;background-position:center;box-shadow:0 8px 22px #0006}.poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000b)}.tag{position:absolute;z-index:1;top:9px;left:9px;background:var(--accent);font-size:10px;font-weight:800;padding:5px 7px;border-radius:5px}.rating{position:absolute;z-index:1;right:9px;top:9px;background:#080a10bd;padding:5px 7px;border-radius:5px;font-size:11px}.poster-title{position:absolute;z-index:1;bottom:12px;left:11px;right:9px;font-size:17px;font-weight:900;line-height:1.05;text-shadow:0 2px 8px #000}.card h3{font-size:14px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card p{font-size:12px;color:var(--muted);margin:0}.empty{color:var(--muted);padding:30px 0;display:none}
+footer{border-top:1px solid #ffffff12;color:#818a9c;padding:28px 5%;text-align:center;font-size:12px}
+.overlay{position:fixed;inset:0;background:#000c;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.overlay.show{display:flex}.modal{background:#111622;border:1px solid #303849;border-radius:18px;width:min(850px,100%);max-height:90vh;overflow:auto;position:relative}.close{position:absolute;right:14px;top:12px;border:0;background:#252c3a;color:white;border-radius:50%;width:36px;height:36px;font-size:20px;z-index:2}.detail{display:grid;grid-template-columns:230px 1fr;gap:25px;padding:30px}.detail .poster{width:100%}.detail h2{font-size:30px;margin:8px 0}.detail p{color:#b8c0cf;line-height:1.7}.episodes{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.episodes button{background:#252c3a;color:#e7eaf1;border:1px solid #394255;border-radius:7px;padding:9px 13px}.episodes button:hover{background:var(--accent)}
+.player-wrap{padding:22px}.player-wrap h2{margin:0 0 14px}.player-wrap video{width:100%;max-height:65vh;background:#000;border-radius:10px}.notice{font-size:12px;color:#9da7b8;margin-top:12px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{min-height:390px}}
+@media(max-width:650px){.topbar{height:60px;padding:0 4%;gap:12px}.logo{font-size:20px}nav{display:none}.search{width:46vw}.search input{padding:9px 10px 9px 34px;font-size:12px}main{padding:0 4% 40px}.hero{min-height:410px;margin:15px 0 28px;background-position:58% center}.hero-content{padding:24px}.hero h1{font-size:37px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 10px}.section h2{font-size:18px}.poster{border-radius:9px}.poster-title{font-size:14px}.card h3{font-size:12px}.card p{font-size:11px}.detail{grid-template-columns:105px 1fr;gap:15px;padding:22px 16px}.detail h2{font-size:22px}.detail p{font-size:13px}.detail .btn{padding:10px 12px;font-size:12px}.player-wrap{padding:16px}}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">DRAMA<span>FLIX</span></div>
+  <nav><a href="#home">Beranda</a><a href="#popular">Populer</a><a href="#latest">Terbaru</a></nav>
+  <div class="search"><input id="searchInput" type="search" placeholder="Cari drama..." aria-label="Cari drama"></div>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Pilihan editor minggu ini</div>
+      <h1>MOONLIGHT<br>DESTINY</h1>
+      <div class="meta"><span class="pill">Drama China</span><span class="pill">Romantis</span><span class="pill">2026</span> ★ 9.4</div>
+      <p>Ketika takdir mempertemukan dua hati dari dunia yang berbeda, sebuah kisah cinta dan rahasia besar mulai terungkap.</p>
+      <button class="btn" onclick="openDrama('moonlight')">▶ Tonton sekarang</button>
+      <button class="btn secondary" onclick="document.getElementById('popular').scrollIntoView()">Jelajahi</button>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>Jelajahi kategori</h2><small>Pilih genre favoritmu</small></div>
+    <div class="categories" id="categories">
+      <button class="cat active" data-cat="Semua">Semua</button><button class="cat" data-cat="China">Drama China</button><button class="cat" data-cat="Korea">Drama Korea</button><button class="cat" data-cat="Jepang">Drama Jepang</button><button class="cat" data-cat="Anime">Anime</button><button class="cat" data-cat="Romantis">Romantis</button><button class="cat" data-cat="Aksi">Aksi</button>
+    </div>
+  </section>
+  <section class="section" id="popular">
+    <div class="section-head"><h2>🔥 Drama populer</h2><small>Favorit penonton</small></div>
+    <div class="grid" id="popularGrid"></div>
+  </section>
+  <section class="section" id="latest">
+    <div class="section-head"><h2>✨ Baru ditambahkan</h2><small>Update pilihan</small></div>
+    <div class="grid" id="latestGrid"></div>
+    <div class="empty" id="emptyState">Drama tidak ditemukan. Coba kata kunci lain.</div>
+  </section>
+</main>
+<footer>© 2026 DRAMAFLIX · Demo template streaming. Gunakan hanya video dan poster yang kamu miliki atau berizin.</footer>
+
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true">
+  <div class="modal"><button class="close" onclick="closeModal('detailOverlay')" aria-label="Tutup">×</button><div id="detailContent"></div></div>
+</div>
+<div class="overlay" id="playerOverlay" role="dialog" aria-modal="true">
+  <div class="modal player-wrap"><button class="close" onclick="closePlayer()" aria-label="Tutup">×</button><h2 id="playerTitle">Pemutar video</h2><video id="videoPlayer" controls playsinline></video><div class="notice">Demo menggunakan video contoh publik. Ganti alamat video di data drama dengan file atau streaming yang kamu punya hak untuk tayangkan.</div></div>
+</div>
+<script>
+const demoVideo = "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+const dramas = [
+ {id:"moonlight",title:"Moonlight Destiny",country:"China",genre:"Romantis",year:2026,rating:"9.4",episodes:24,badge:"TRENDING",desc:"Kisah dua insan yang dipertemukan oleh takdir. Di balik kehidupan istana yang megah, tersimpan rahasia yang dapat mengubah segalanya.",color:"#542f66",video:demoVideo},
+ {id:"lovecontract",title:"Love Contract",country:"Korea",genre:"Romantis",year:2026,rating:"9.1",episodes:16,badge:"HOT",desc:"Sebuah perjanjian sederhana berubah menjadi kisah cinta yang tidak pernah mereka rencanakan.",color:"#9b465e",video:demoVideo},
+ {id:"shadow",title:"Shadow of the Blade",country:"China",genre:"Aksi",year:2025,rating:"9.2",episodes:30,badge:"POPULER",desc:"Seorang pendekar muda mencari kebenaran di tengah konflik antarperguruan.",color:"#344e65",video:demoVideo},
+ {id:"spring",title:"Our Spring Days",country:"Korea",genre:"Romantis",year:2025,rating:"8.9",episodes:12,badge:"BARU",desc:"Pertemuan tak terduga di sebuah kota kecil membawa kembali harapan lama.",color:"#a66c75",video:demoVideo},
+ {id:"samurai",title:"Last Samurai Tale",country:"Jepang",genre:"Aksi",year:2025,rating:"8.8",episodes:10,badge:"",desc:"Kisah kehormatan, persahabatan, dan keberanian seorang samurai muda.",color:"#78543d",video:demoVideo},
+ {id:"starlight",title:"Starlight Academy",country:"Anime",genre:"Romantis",year:2026,rating:"9.0",episodes:22,badge:"BARU",desc:"Para siswa akademi menemukan kekuatan dan persahabatan di bawah langit penuh bintang.",color:"#3f5790",video:demoVideo},
+ {id:"hidden",title:"The Hidden Heir",country:"China",genre:"Aksi",year:2025,rating:"9.3",episodes:36,badge:"TOP 10",desc:"Pewaris yang hilang kembali untuk mengungkap rahasia keluarganya.",color:"#66503d",video:demoVideo},
+ {id:"blue",title:"Blue Summer",country:"Jepang",genre:"Romantis",year:2024,rating:"8.7",episodes:8,badge:"",desc:"Musim panas yang singkat menjadi kenangan paling berarti bagi dua sahabat.",color:"#3d7185",video:demoVideo},
+ {id:"royal",title:"Royal Promise",country:"China",genre:"Romantis",year:2026,rating:"9.1",episodes:28,badge:"HOT",desc:"Janji di masa lalu mengikat dua keluarga dalam intrik dan cinta.",color:"#75434b",video:demoVideo},
+ {id:"detective",title:"Midnight Detective",country:"Korea",genre:"Aksi",year:2025,rating:"8.9",episodes:14,badge:"",desc:"Detektif muda memecahkan rangkaian misteri di kota yang tak pernah tidur.",color:"#37465b",video:demoVideo},
+ {id:"sakura",title:"Sakura Memories",country:"Jepang",genre:"Romantis",year:2025,rating:"8.6",episodes:11,badge:"",desc:"Surat-surat lama membuka kembali cerita cinta yang belum selesai.",color:"#986879",video:demoVideo},
+ {id:"galaxy",title:"Galaxy Rangers",country:"Anime",genre:"Aksi",year:2026,rating:"9.2",episodes:20,badge:"BARU",desc:"Sekelompok penjelajah muda melindungi galaksi dari ancaman misterius.",color:"#394c83",video:demoVideo}
+];
+const posterImages=[
+ "photo-1518709268805-4e9042af9f23","photo-1519608487953-e999c86e7455","photo-1518837695005-2083093ee35b","photo-1500530855697-b586d89ba3ee",
+ "photo-1470770841072-f978cf4d019e","photo-1534447677768-be436bb09401","photo-1500534623283-312aade485b7","photo-1470252649378-9c29740c9fa8",
+ "photo-1497250681960-ef046c08a56e","photo-1500534314209-a25fd8ef4b1d"
+];
+function posterUrl(i){const ids=["photo-1518709268805-4e9042af9f23","photo-1519608487953-e999c86e7455","photo-1518837695005-2083093ee35b","photo-1500530855697-b586d89ba3ee","photo-1470770841072-f978cf4d019e","photo-1534447677768-be436bb09401","photo-1500534623283-312aade485b7","photo-1470252649378-9c29740c9fa8","photo-1497250681960-ef046c08a56e","photo-1500534314209-a25fd8ef4b1d","photo-1501785888041-af3ef285b470","photo-1472214103451-9374bd1c798e"];return `https://images.unsplash.com/${ids[i%ids.length]}?auto=format&fit=crop&w=500&q=80`}
+let activeCategory="Semua", searchTerm="";
+function makeCard(d,i){return `<article class="card" onclick="openDrama('${d.id}')"><div class="poster" style="background-image:linear-gradient(145deg,${d.color}66,#080b16aa),url('${posterUrl(i)}')">${d.badge?`<span class="tag">${d.badge}</span>`:""}<span class="rating">★ ${d.rating}</span><div class="poster-title">${d.title}</div></div><h3>${d.title}</h3><p>${d.country} · ${d.year} · ${d.episodes} eps</p></article>`}
+function render(){const filtered=dramas.filter(d=>(activeCategory==="Semua"||d.country===activeCategory||d.genre===activeCategory)&&(`${d.title} ${d.country} ${d.genre}`).toLowerCase().includes(searchTerm));const popular=filtered.slice(0,6),latest=filtered.slice(6).reverse();document.getElementById("popularGrid").innerHTML=popular.map(d=>makeCard(d,dramas.indexOf(d))).join("");document.getElementById("latestGrid").innerHTML=latest.map(d=>makeCard(d,dramas.indexOf(d))).join("");document.getElementById("emptyState").style.display=filtered.length?"none":"block";}
+document.getElementById("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("searchInput").addEventListener("input",e=>{searchTerm=e.target.value.trim().toLowerCase();render()});
+function openDrama(id){const d=dramas.find(x=>x.id===id);if(!d)return;document.getElementById("detailContent").innerHTML=`<div class="detail"><div class="poster" style="background-image:linear-gradient(145deg,${d.color}66,#080b16aa),url('${posterUrl(dramas.indexOf(d))}')"><span class="rating">★ ${d.rating}</span><div class="poster-title">${d.title}</div></div><div><div class="eyebrow">${d.country} · ${d.year}</div><h2>${d.title}</h2><div class="meta">★ ${d.rating} &nbsp;·&nbsp; ${d.episodes} Episode &nbsp;·&nbsp; ${d.genre}</div><p>${d.desc}</p><button class="btn" onclick="playDrama('${d.id}',1)">▶ Mulai menonton</button><h3>Daftar episode</h3><div class="episodes">${Array.from({length:d.episodes},(_,i)=>`<button onclick="playDrama('${d.id}',${i+1})">Episode ${i+1}</button>`).join("")}</div></div></div>`;document.getElementById("detailOverlay").classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function playDrama(id,ep){const d=dramas.find(x=>x.id===id);document.getElementById("playerTitle").textContent=`${d.title} — Episode ${ep}`;const v=document.getElementById("videoPlayer");v.src=d.video||"";document.getElementById("playerOverlay").classList.add("show");v.load();v.play().catch(()=>{})}
+function closePlayer(){const v=document.getElementById("videoPlayer");v.pause();v.removeAttribute("src");v.load();closeModal("playerOverlay")}
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o){if(o.id==="playerOverlay")closePlayer();else closeModal(o.id)}}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("detailOverlay");closePlayer()}});
+render();
+</script>
+</body>
+</html>
